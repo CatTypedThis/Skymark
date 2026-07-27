@@ -508,7 +508,6 @@ export function SkyBeaconApp() {
             accuracyLabel={orientation.accuracyLabel}
             confidence={confidence}
             beacons={beacons}
-            directional={location.fix !== null && orientation.heading !== null}
           />
         ) : null}
 

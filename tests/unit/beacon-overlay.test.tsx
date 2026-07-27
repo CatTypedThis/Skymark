@@ -285,3 +285,49 @@ describe("BeaconOverlay — saved-beacon render-bearing resolver (BUG-12)", () =
     expect(Math.abs(xPercent - 50)).toBeGreaterThan(10);
   });
 });
+
+/**
+ * SPEC-005: thin React adapter coverage for the projection outcomes that the
+ * overlay must route correctly — an unavailable saved Beacon draws nothing,
+ * and selection styling stays an external adapter concern (the projection
+ * module never sees selection).
+ */
+describe("BeaconOverlay — projection outcome wiring (SPEC-005)", () => {
+  it("draws nothing for an unavailable saved Beacon (missing location)", () => {
+    const beacon = makeBeacon({ id: "lost", name: "Lost" });
+    render(
+      <BeaconOverlay
+        beacons={[beacon]}
+        preview={null}
+        location={null}
+        heading={0}
+        pitch={90}
+        selectedBeaconId={null}
+        onSelectBeacon={() => {}}
+      />,
+    );
+    // No pillar button and no off-screen indicator references the Beacon.
+    expect(screen.queryByRole("button", { name: /Lost/ })).toBeNull();
+    expect(screen.queryByLabelText(/Lost/)).toBeNull();
+  });
+
+  it("applies selection styling through the adapter without projection involvement", () => {
+    // A visible saved Beacon that is the selected one must carry the selected
+    // class on its rendered pillar; the projection result carries no selection
+    // state, so this proves selection stays an adapter concern.
+    const beacon = makeBeacon({ id: "sel", name: "Selected", latitude: 0.0001 });
+    render(
+      <BeaconOverlay
+        beacons={[beacon]}
+        preview={null}
+        location={origin}
+        heading={0}
+        pitch={90}
+        selectedBeaconId="sel"
+        onSelectBeacon={() => {}}
+      />,
+    );
+    const pillar = screen.getByRole("button", { name: /Selected/ });
+    expect(pillar.className).toContain("beacon-pillar--selected");
+  });
+});

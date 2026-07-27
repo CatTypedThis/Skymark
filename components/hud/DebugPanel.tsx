@@ -4,16 +4,23 @@ import type { BeaconConfidence, BeaconRecord, HeadingStability } from "@/lib/bea
 import type { LocationFix } from "@/lib/sensors/use-geolocation";
 import type { CameraStatus } from "@/lib/sensors/use-camera-stream";
 import type { OrientationStatus } from "@/lib/sensors/use-orientation";
-import { resolveRenderableAnchor } from "@/lib/beacons/renderable-anchor";
+import {
+  projectBeaconScene,
+  type SavedBeaconInstruction,
+} from "@/lib/beacons/beacon-scene-projection";
 
 export interface DebugBeaconView {
   beacon: Pick<BeaconRecord, "id" | "name" | "anchorSource" | "anchorConfidence" | "confidence">;
-  /** Whether any part of the column is in the vertical camera window. */
-  inView: boolean;
-  /** Live continuous bottom offset (% of overlay). */
+  /** Projection outcome for this Beacon (visible / offscreen / unavailable). */
+  kind: SavedBeaconInstruction["kind"];
+  /** Live continuous bottom offset (% of overlay), when visible. */
   bottomPercent: number;
-  /** Continuous 0..1 base glow strength. */
+  /** Continuous 0..1 base glow strength, when visible. */
   baseStrength: number;
+  /** Machine-readable unavailable reason, when unavailable. */
+  reason?: string;
+  /** Off-screen edge, when off-screen. */
+  edge?: "left" | "right" | "center";
 }
 
 interface DebugPanelProps {
@@ -26,15 +33,17 @@ interface DebugPanelProps {
   accuracyLabel?: string;
   confidence: BeaconConfidence;
   beacons: BeaconRecord[];
-  /** When true, per-beacon frame resolution uses the live pitch. */
-  directional: boolean;
 }
 
 /**
  * Local-only diagnostic overlay, gated by the `?debug=1` URL flag. Covers the
- * reusable sensor + frame set so the pitch-model spike and future device QA
+ * reusable sensor + beacon set so the pitch-model spike and future device QA
  * share one panel. Nothing here is transmitted (NFR-001). See Addendum 1
  * scope addition.
+ *
+ * Per-beacon framing is now derived from the same Beacon scene projection the
+ * camera overlay consumes (SPEC-005), so the debug readout can never describe
+ * a different scene from the camera overlay.
  */
 export function DebugPanel({
   cameraStatus,
@@ -46,15 +55,55 @@ export function DebugPanel({
   accuracyLabel,
   confidence,
   beacons,
-  directional,
 }: DebugPanelProps) {
-  const views: DebugBeaconView[] = beacons.map((beacon) => {
-    const renderable = resolveRenderableAnchor(beacon, true, directional ? pitch : null);
+  const projection = projectBeaconScene({
+    beacons,
+    preview: null,
+    pose: { location, heading, pitch },
+  });
+
+  const views: DebugBeaconView[] = projection.saved.map((instruction) => {
+    const beacon = beacons.find((b) => b.id === instruction.beaconId);
+    if (beacon === undefined) {
+      // Defensive: the projection always echoes one instruction per input
+      // Beacon, so this should never trigger. Fail safe rather than crash.
+      return {
+        beacon: {
+          id: instruction.beaconId,
+          name: "?",
+          anchorSource: instruction.provenance.source,
+          anchorConfidence: instruction.provenance.confidence,
+          confidence: instruction.provenance.confidence,
+        },
+        kind: instruction.kind,
+        bottomPercent: 0,
+        baseStrength: 0,
+      };
+    }
+
+    if (instruction.kind === "visible") {
+      return {
+        beacon,
+        kind: "visible",
+        bottomPercent: instruction.bottomPercent,
+        baseStrength: instruction.baseStrength,
+      };
+    }
+    if (instruction.kind === "offscreen") {
+      return {
+        beacon,
+        kind: "offscreen",
+        bottomPercent: 0,
+        baseStrength: 0,
+        edge: instruction.edge,
+      };
+    }
     return {
       beacon,
-      inView: renderable.frame.inView,
-      bottomPercent: renderable.frame.bottomPercent,
-      baseStrength: renderable.frame.baseStrength,
+      kind: "unavailable",
+      bottomPercent: 0,
+      baseStrength: 0,
+      reason: instruction.reason,
     };
   });
 
@@ -126,9 +175,11 @@ export function DebugPanel({
               <li key={view.beacon.id}>
                 <span className="debug-beacon-name">{view.beacon.name}</span>
                 <span className="debug-beacon-segment">
-                  {view.inView
+                  {view.kind === "visible"
                     ? `y ${view.bottomPercent.toFixed(0)} b ${view.baseStrength.toFixed(2)}`
-                    : "off"}
+                    : view.kind === "offscreen"
+                      ? `off ${view.edge ?? ""}`.trim()
+                      : `n/a ${view.reason ?? ""}`.trim()}
                 </span>
               </li>
             ))}
