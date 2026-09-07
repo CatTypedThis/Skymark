@@ -1,5 +1,14 @@
 # RFC: Camera-First Geospatial Beacon Anchoring Options
 
+Authority: historical
+Status: superseded
+Scope: Earlier map-backed and PWA-first anchoring proposal.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this RFC preserves earlier route analysis. Its selected
+> route is superseded by the Android-first Unity and ARCore proof route in
+> [`../../../STRATEGY.md`](../../../STRATEGY.md).
+
 RFC Type: Architecture
 Status: Draft
 Date: 2026-06-19

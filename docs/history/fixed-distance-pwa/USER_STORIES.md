@@ -1,5 +1,15 @@
 # User Stories and Acceptance Criteria: Sky Beacon Camera App
 
+Authority: historical
+Status: superseded
+Scope: Fixed-distance PWA stories and acceptance criteria retained as source
+material only.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: these stories describe the earlier approximate PWA backlog.
+> Active Skymark stories are rewritten in
+> [`../../../STRATEGY.md`](../../../STRATEGY.md).
+
 Version: 1.0  
 Source: [PRD.md](PRD.md), [SRS.md](SRS.md)  
 Date: 2026-06-10

@@ -1,5 +1,14 @@
 # Implementation Spec: Phased Core PWA Upgrade
 
+Authority: historical
+Status: superseded
+Scope: Completed approximate PWA improvement slice and implementation
+provenance.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this spec explains improvements to the approximate PWA. It
+> does not authorize further product work toward the accurate Skymark route.
+
 Spec Type: Implementation
 Status: Draft
 Date: 2026-06-20

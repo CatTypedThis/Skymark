@@ -1,5 +1,14 @@
 # Product Requirements Document: Sky Beacon Camera App
 
+Authority: historical
+Status: superseded
+Scope: Fixed-distance PWA product requirements and longer-term source material.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this document preserves earlier planning language. It no
+> longer defines the active Skymark product destination or implementation route.
+> Use [`../../../STRATEGY.md`](../../../STRATEGY.md) for current direction.
+
 ## 1. Overview
 
 Sky Beacon is an outdoor-first progressive web app that lets users look through their device camera and place tall, sky-reaching beacons into the world. These beacons act as visible spatial markers, helping users tag, remember, and navigate toward points of interest through a camera-first interface.

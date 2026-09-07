@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 — Persist and display approximate anchor provenance.
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Entering preview gives short, clear guidance to aim at the intended base or ground target.
 - [ ] The placement interface describes the browser-created anchor as approximate and makes no exact ground-plane, depth, terrain, obstruction, or line-of-sight claim.
@@ -15,3 +15,11 @@
 - [ ] Newly saved and replacement anchors use the camera source and current placement confidence established by Ticket 01.
 - [ ] Preview and confirmation controls remain compact, accessible, and thumb-friendly.
 - [ ] Browser tests cover successful weak-confidence saving and rejection when required readings are unavailable.
+
+## Resolution
+
+- Commit: 0714023
+- Resolved: 2026-07-25
+- Note: Status reconciled during the Skymark strategy handoff on 2026-09-07.
+  The integration qualification ticket records that this implementation was
+  already present and exercised.

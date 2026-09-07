@@ -1,5 +1,13 @@
 # Addendum 1: Pitch Spike, BUG-11 Collision, Visual Done-Targets
 
+Authority: historical
+Status: superseded
+Scope: Completed PWA pitch and visual-target addendum retained as provenance.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this addendum belongs to the archived approximate PWA track.
+> It does not define current Skymark proof gates or implementation direction.
+
 Spec Type: Addendum
 Status: Draft
 Date: 2026-06-24

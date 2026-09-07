@@ -1,5 +1,13 @@
 # Technical Plan: Camera-First Geospatial Beacon Anchoring Implementation Guidance
 
+Authority: historical
+Status: superseded
+Scope: Earlier PWA-first map-backed anchoring handoff.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: reusable anchor-provenance concerns survive in the current
+> strategy, but this implementation route is no longer active.
+
 Spec Type: Technical Implementation Guidance
 Status: Draft
 Date: 2026-06-19

@@ -1,5 +1,13 @@
 # Feature: Sky Beacon MVP
 
+Authority: historical
+Status: superseded
+Scope: Earlier implementation plan for the fixed-distance browser PWA.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this spec remains implementation history for the existing
+> PWA. It is not an active Skymark product plan.
+
 ## Feature Description
 Build the Sky Beacon progressive web app MVP from the product requirements, software requirements, technical specification, and visual mockup. The MVP is a mobile-first camera experience where users can preview outdoor beacons, choose a beacon color, save up to three GPS-backed beacons locally, and manage those beacons through a compact drawer.
 

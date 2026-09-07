@@ -1,5 +1,14 @@
 # Software Requirements Specification: Sky Beacon Camera App
 
+Authority: historical
+Status: superseded
+Scope: Fixed-distance PWA software requirements and source material.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this document preserves earlier requirements for the
+> approximate PWA. It no longer defines active Skymark acceptance criteria. Use
+> [`../../../STRATEGY.md`](../../../STRATEGY.md) for current direction.
+
 Version: 1.4
 Source: [PRD.md](PRD.md)
 Date: 2026-06-19

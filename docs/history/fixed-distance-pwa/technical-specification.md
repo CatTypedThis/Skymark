@@ -1,8 +1,18 @@
 # Technical Specification: Sky Beacon Camera App
 
+Authority: as-built
+Status: superseded
+Scope: Existing fixed-distance PWA implementation architecture, retained as
+prototype history.
+Superseded by: [`../../../STRATEGY.md`](../../../STRATEGY.md)
+
+> Historical note: this document describes the browser PWA architecture and
+> approximation model. It is useful for understanding the current prototype, but
+> it no longer defines Skymark's target architecture.
+
 Version: 1.2
 Date: 2026-06-19
-Sources: [PRD.md](PRD.md), [SRS.md](SRS.md), [UI.html](UI.html)
+Sources: [PRD.md](PRD.md), [SRS.md](SRS.md), [`../../../UI.html`](../../../UI.html)
 
 ## 1. Purpose
 
