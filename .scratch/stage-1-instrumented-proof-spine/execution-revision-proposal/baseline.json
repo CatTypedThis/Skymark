@@ -1,0 +1,72 @@
+[
+  {
+    "ticket": "02",
+    "file": "02-classify-environments-and-measure-pose-stability.md",
+    "sha256": "a892c05535ebda1a112583d306ce715db33ea717bbaabbb6d527859e5034b532",
+    "criteria": 7,
+    "assignments": 3
+  },
+  {
+    "ticket": "03",
+    "file": "03-place-save-and-reopen-a-targeted-beacon.md",
+    "sha256": "165b8cd53286de4d5e90e3016d2753a9f6110115694c9228db3749e38d9f9068",
+    "criteria": 11,
+    "assignments": 5
+  },
+  {
+    "ticket": "04",
+    "file": "04-refine-target-attempts-with-honest-denominators.md",
+    "sha256": "a77098b62d084e034c2600a521e692af224fa2973c1fa8f46fc55ad927a0ec3e",
+    "criteria": 6,
+    "assignments": 2
+  },
+  {
+    "ticket": "05",
+    "file": "05-recover-world-alignment-or-degrade-honestly.md",
+    "sha256": "0a2caf030fe607f062d16832794de1d9aebb2225c51e7c179b73731f363f2c39",
+    "criteria": 9,
+    "assignments": 4
+  },
+  {
+    "ticket": "06",
+    "file": "06-navigate-through-world-respecting-occlusion.md",
+    "sha256": "c7e1cd9e2605ddd855c3e9777e71bce0d4661fcd187397f4eb508828b9479b64",
+    "criteria": 8,
+    "assignments": 3
+  },
+  {
+    "ticket": "07",
+    "file": "07-identify-and-confirm-beacon-arrival.md",
+    "sha256": "d87153c63a6b0e4a1cee2488bb3edd829fc13939db04260356e8b8ac51ea361f",
+    "criteria": 7,
+    "assignments": 2
+  },
+  {
+    "ticket": "08",
+    "file": "08-confirm-anchor-refinements-with-stable-identity.md",
+    "sha256": "f48f6cd84f90356f2d001e68bad2567edf1e659c97ed3c4bf250d4c55b8332a4",
+    "criteria": 6,
+    "assignments": 2
+  },
+  {
+    "ticket": "09",
+    "file": "09-remove-beacons-and-purge-diagnostics-deliberately.md",
+    "sha256": "a63b5710b202393bdbba2b37498eff20c6c8f1e297ea302829f3dca931d64163",
+    "criteria": 6,
+    "assignments": 3
+  },
+  {
+    "ticket": "10",
+    "file": "10-preview-and-share-proof-evidence.md",
+    "sha256": "43f256a20c5c0150b2e0ce07e2d04bbfb1361a0fb229b6b0f1f22d10e882c9bc",
+    "criteria": 6,
+    "assignments": 3
+  },
+  {
+    "ticket": "11",
+    "file": "11-review-and-export-a-complete-device-proof-run.md",
+    "sha256": "3f83adb517888889b8aa298d6cb6415b5313307379103458c0d745c632c59631",
+    "criteria": 9,
+    "assignments": 3
+  }
+]
