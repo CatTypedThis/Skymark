@@ -13,6 +13,11 @@ map.
   for accurate camera-placed Beacons.
 - [`CONTEXT.md`](./CONTEXT.md) is the vocabulary authority for Skymark domain
   language.
+- [Project delivery map](.scratch/stage-1-instrumented-proof-spine/map.md)
+  gives the destination, ticket and assignment lanes, readiness, and next step.
+- [Current assignments and dispatch queue](.scratch/stage-1-instrumented-proof-spine/execution-plan.md#dispatch-and-current-queue)
+  separates GLM implementation from technical planning, user input and
+  independent review.
 - Historical fixed-distance PWA plans are archived under
   [`docs/history/fixed-distance-pwa/`](./docs/history/fixed-distance-pwa/).
   They document the existing prototype and earlier planning, but they no longer
