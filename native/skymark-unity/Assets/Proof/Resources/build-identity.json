@@ -1,0 +1,20 @@
+{
+  "schema": "skymark-build/1",
+  "source": "8f52a3963cfd85ceeb566f53a80a9a9ba880f298+working-f89a7c7a20551306e0bd95ceef70b0ea3afefac94fd9b9b722e21cac4f7dbfdc",
+  "unity": "6000.3.29f1",
+  "arFoundation": "6.3.5",
+  "arcore": "6.3.5",
+  "extensions": "1.57.0-arf6",
+  "extensionsArtifact": "file:arcore-1.57.0-arf6.tgz",
+  "extensionsSha256": "7aea00cf6341d149e8383c5f46454b0915ab53da5272260b0ba168b5e338c3a8",
+  "api": 36,
+  "minApi": 29,
+  "ndk": "27.2.12479018",
+  "jdk": "17.0.21+9",
+  "architecture": "ARM64",
+  "graphics": "OpenGLES3",
+  "androidMaven": {
+    "com.google.android.gms:play-services-auth-base": "16.0.0",
+    "com.google.android.gms:play-services-location": "17.1.0"
+  }
+}

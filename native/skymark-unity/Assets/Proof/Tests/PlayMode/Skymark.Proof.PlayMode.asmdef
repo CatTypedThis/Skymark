@@ -1,0 +1,7 @@
+{
+  "name": "Skymark.Proof.PlayMode",
+  "references": ["Skymark.Proof", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

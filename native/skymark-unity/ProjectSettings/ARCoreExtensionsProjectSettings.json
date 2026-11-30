@@ -1,0 +1,9 @@
+{
+  "Version": "1.57.0",
+  "IsIOSSupportEnabled": false,
+  "AndroidAuthenticationStrategySetting": 1,
+  "AndroidCloudServicesApiKey": "",
+  "GeospatialEnabled": true,
+  "CloudAnchorEnabled": false,
+  "GeospatialEditorEnabled": false
+}
