@@ -1,6 +1,6 @@
 # Feature: Stage 1 Instrumented Proof Spine
 
-Status: ready-for-agent
+Status: Active specification
 Authority: derived implementation specification
 Canonical handoff: STRATEGY.md, especially sections 3-7 and 9-15
 Vocabulary authority: CONTEXT.md
@@ -183,8 +183,7 @@ field proof.
 ### 2. Delivery order and gates
 
 Every increment extends the same application, persistent record model, review
-surface, and export. These are implementation increments, not new Wayfinder
-tickets or isolated SDK spikes.
+surface, and export.
 
 | Increment | Integrated behavior and emitted evidence | Continuation gate | Stop or repair gate |
 | --- | --- | --- | --- |
@@ -774,35 +773,44 @@ confidence thresholds, or browser spatial calculations into the proof.
 
 ### Verification commands and completion evidence
 
-Implementation must establish `native/skymark-unity/` as the Unity project,
-`artifacts/proof/` as ignored build/test output, a repeatable Android build
-entry point `Skymark.Proof.Editor.ProofBuild.BuildAndroid`, and application ID
-`org.skymark.proof`. These are implementation deliverables, not existing tools
-in the current PWA repository. Record the selected editor executable in a
-task-specific `SKYMARK_UNITY_EDITOR` environment variable; do not guess an
-installed editor path or modify global machine defaults.
+The [Unity project](../native/skymark-unity/README.md) uses
+`Skymark.Proof.Editor.ProofBuild.BuildAndroid` to build `org.skymark.proof`.
+Build and test output goes to `artifacts/proof/`, outside source control.
+Set `SKYMARK_UNITY_EDITOR` for the current session to the verified editor
+executable. The project README lists the signing prerequisites.
 
-Run these commands from the repository root after implementation. Create the
-output directory first. Keep graphics enabled for rendering tests. The test
-runner must finish and report nonzero failures; successful process launch or
-an empty result file does not pass.
+Run the automated checks from the repository root with graphics enabled for
+rendering tests. Each test run must finish, execute at least one test and
+report zero failures. Check the results in both XML files.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path '.\artifacts\proof'
 & $env:SKYMARK_UNITY_EDITOR -batchmode -projectPath '.\native\skymark-unity' -runTests -testPlatform EditMode -testResults '.\artifacts\proof\editmode.xml' -logFile '.\artifacts\proof\editmode.log'
 & $env:SKYMARK_UNITY_EDITOR -batchmode -projectPath '.\native\skymark-unity' -runTests -testPlatform PlayMode -testResults '.\artifacts\proof\playmode.xml' -logFile '.\artifacts\proof\playmode.log'
-& $env:SKYMARK_UNITY_EDITOR -batchmode -quit -projectPath '.\native\skymark-unity' -buildTarget Android -executeMethod Skymark.Proof.Editor.ProofBuild.BuildAndroid -logFile '.\artifacts\proof\build-android.log'
-adb devices -l
-adb install -r '.\artifacts\proof\skymark-proof.apk'
-adb shell am force-stop org.skymark.proof
-adb reboot
 ```
 
-Unity's build entry point must write the documented APK and fail the process
-when the build fails. Use the normal app icon for return sessions, with the
-tester's participation; do not automate foreground camera control unexpectedly.
-Force-stop and reboot are explicit device checks after a saved trial, not
-unattended commands to run against the user's phone during specification work.
+Build the APK with the signing prerequisites in place.
+
+```powershell
+& $env:SKYMARK_UNITY_EDITOR -batchmode -quit -projectPath '.\native\skymark-unity' -buildTarget Android -executeMethod Skymark.Proof.Editor.ProofBuild.BuildAndroid -logFile '.\artifacts\proof\build-android.log'
+```
+
+### Device checks
+
+The build must fail the process on error. Verify the APK signature and
+confirm the connected device with the tester before installation.
+
+```powershell
+adb devices -l
+adb install -r '.\artifacts\proof\skymark-proof.apk'
+```
+
+After a saved trial, coordinate each recovery check separately with the
+tester. Have the tester reopen the app from its icon and check the saved
+state after each interruption.
+
+- App termination uses `adb shell am force-stop org.skymark.proof`.
+- Device restart uses `adb reboot`.
 
 For shared PWA/tooling changes only, also run the existing `npm run lint`,
 `npm run test`, `npm run test:e2e`, and `npm run build` as applicable. A PWA
@@ -820,8 +828,6 @@ Do not mark an unexecuted field check passed because automated tests exist.
 
 ## Out of Scope
 
-- Implementing the application during this specification task, creating another
-  Wayfinder map, adding Wayfinder tickets, or reopening the completed strategy.
 - Claiming the selected route already meets accuracy, range, occlusion, timing,
   or cross-session gates; completing the Stage 5/6 campaign as part of Stage 1.
 - Product launch, app-store release, production art, polished onboarding,
@@ -843,31 +849,19 @@ Do not mark an unexecuted field check passed because automated tests exist.
 
 ## Further Notes
 
-### Handoff, publication, and next step
+### Scope and provenance
 
-`STRATEGY.md` is the canonical handoff and governs any disagreement with this
-derived spec. `CONTEXT.md` governs vocabulary. The completed map at
-`.scratch/accurate-camera-beacon-strategy/map.md` and its resolved decisions
-provide provenance; they are not a new active backlog. The peripheral prototype
-under `components/prototypes/camera-journey/` is interaction evidence, not
-production native code or spatial evidence. No Unity application or Unity test
-suite existed in the inspected repository when this spec was written.
+[Strategy](../STRATEGY.md) governs the product direction and
+[the glossary](../CONTEXT.md) defines the vocabulary. The
+[completed strategy decisions](../docs/history/accurate-camera-beacon-strategy/map.md)
+record the choices behind this specification. The camera prototype in
+`components/prototypes/camera-journey/` demonstrates interaction only.
 
-The numbered specification is
-`specs/SPEC-003-stage-1-instrumented-proof-spine.md`. Publish the identical body
-as `.scratch/stage-1-instrumented-proof-spine/spec.md` with the
-`ready-for-agent` status. The numbering comes from the required helper scanning
-the active `specs/` directory; archived fixed-distance specification numbers
-do not change that result. This publication creates a local implementation
-specification, not another Wayfinder decision ticket.
-
-Stage 1 is complete when the seam is confirmed, the numbered and tracker copies
-match, and every scoped feature has an evidence contract and proof-gate mapping.
-The seam was confirmed by the user on 2026-10-20. Next, implement this spec in
-its integrated increments, beginning with the live classified-session slice and
-extending promptly into target, save, cold recovery/degradation, and export.
-Create implementation tickets separately only if requested; this spec does not
-require a further product interview before implementation.
+The integration boundary was confirmed on 20 October 2026. Stage 1 specifies
+the evidence and acceptance gates for each feature. The
+[Unity project](../native/skymark-unity/README.md) implements the Android proof.
+[GitHub Issues](https://github.com/CatTypedThis/Skymark/issues)
+tracks the individual increments and their dependencies.
 
 Runtime uncertainty thresholds, the journal representation, initial WGS84 base
 semantics, and exact export defaults above are implementation decisions made by

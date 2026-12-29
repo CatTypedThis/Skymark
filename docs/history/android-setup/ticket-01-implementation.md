@@ -1,3 +1,5 @@
+> Historical record from November 2026. The later [device run](../../evidence/android-session.md) and [issue #3](https://github.com/CatTypedThis/Skymark/issues/3) supersede the status and next steps below.
+
 # Ticket 01 implementation evidence
 
 Current control state, 2026-11-21: implementation is paused at the user's

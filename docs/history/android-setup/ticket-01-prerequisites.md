@@ -1,8 +1,10 @@
+> Historical record from November 2026. The later [device run](../../evidence/android-session.md) and [issue #3](https://github.com/CatTypedThis/Skymark/issues/3) supersede the status and next steps below.
+
 # Ticket 01 prerequisite investigation
 
 Date: 2026-11-20 (Asia/Shanghai)
-Ticket: [01: live Android session and export](../../.scratch/stage-1-instrumented-proof-spine/issues/01-run-a-live-android-session-and-export-evidence.md)
-Contract: [SPEC-003](../../specs/SPEC-003-stage-1-instrumented-proof-spine.md), increment A.
+Ticket: [01: live Android session and export](https://github.com/CatTypedThis/Skymark/issues/3)
+Contract: [SPEC-003](../../../specs/SPEC-003-stage-1-instrumented-proof-spine.md), increment A.
 Outcome: phone connection, Unity Personal activation, ARCore API enablement, Android OAuth client creation, development signing identity, and absence of linked project billing verified. Official Unity/Android downloads are complete; editor/toolchain installation and application implementation remain pending. No application or spatial proof evidence was produced. Read the latest handoff immediately below first; earlier observations are historical.
 
 ## Latest handoff: resume here

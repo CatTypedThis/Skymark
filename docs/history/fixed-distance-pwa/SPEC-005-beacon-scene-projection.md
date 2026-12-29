@@ -4,10 +4,10 @@ Authority: historical
 Status: superseded
 Scope: Duplicate copy of the Beacon scene projection spec with stale tracker
 status.
-Superseded by: [`../../../.scratch/beacon-scene-projection/spec.md`](../../../.scratch/beacon-scene-projection/spec.md)
+Superseded by: [`../beacon-scene-projection/spec.md`](../beacon-scene-projection/spec.md)
 
 > Historical note: the canonical completed record is
-> [`../../../.scratch/beacon-scene-projection/spec.md`](../../../.scratch/beacon-scene-projection/spec.md).
+> [`../beacon-scene-projection/spec.md`](../beacon-scene-projection/spec.md).
 > This archived duplicate must not be treated as ready implementation work.
 
 **Status:** superseded

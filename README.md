@@ -13,11 +13,11 @@ map.
   for accurate camera-placed Beacons.
 - [`CONTEXT.md`](./CONTEXT.md) is the vocabulary authority for Skymark domain
   language.
-- [Project delivery map](.scratch/stage-1-instrumented-proof-spine/map.md)
-  gives the destination, ticket and assignment lanes, readiness, and next step.
-- [Current assignments and dispatch queue](.scratch/stage-1-instrumented-proof-spine/execution-plan.md#dispatch-and-current-queue)
-  separates GLM implementation from technical planning, user input and
-  independent review.
+- [Android requirements](specs/SPEC-003-stage-1-instrumented-proof-spine.md)
+  define the Unity proof and its acceptance criteria.
+- [GitHub Issues](https://github.com/CatTypedThis/Skymark/issues) tracks work
+  and dependencies. The [device results](docs/evidence/android-session.md)
+  distinguish working session features from unverified spatial behaviour.
 - Historical fixed-distance PWA plans are archived under
   [`docs/history/fixed-distance-pwa/`](./docs/history/fixed-distance-pwa/).
   They document the existing prototype and earlier planning, but they no longer
@@ -102,7 +102,11 @@ The current direction is:
 
 This is not intended to become a conventional turn-by-turn navigation app. Skymark is about spatial memory and visual orientation: giving people a persistent landmark in the world when a map pin is too abstract.
 
-## Technology
+## Android build
+
+The [Unity project](native/skymark-unity/README.md) contains the native camera session, local journal and export. Its build and device checks are separate from the web commands below.
+
+## Web technology
 
 - Next.js App Router, React, and TypeScript
 - Tailwind CSS
@@ -111,7 +115,7 @@ This is not intended to become a conventional turn-by-turn navigation app. Skyma
 - installable PWA manifest and service worker
 - Vitest and Playwright
 
-## Run locally
+## Run the web prototype locally
 
 Install dependencies and start the development server:
 
@@ -128,7 +132,7 @@ npm run dev:lan
 
 Open one of the printed network URLs on the phone. Camera, location, and orientation APIs require a secure context on mobile browsers, so full device testing requires a trusted HTTPS URL. A secure tunnel or an HTTPS deployment such as Vercel is the simplest option; the plain LAN URL is primarily useful for UI testing.
 
-## Validate
+## Validate the web prototype
 
 ```powershell
 npm run lint

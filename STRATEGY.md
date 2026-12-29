@@ -420,24 +420,12 @@ risk.
 
 ## 16. Evidence and Decision History
 
-Wayfinder map:
+The [completed strategy map](docs/history/accurate-camera-beacon-strategy/map.md)
+preserves the reasoning behind the Android route, target selection, Anchor
+lifecycle, field matrix and proof gates. The [decision records](docs/history/accurate-camera-beacon-strategy/issues/)
+and [research](docs/history/accurate-camera-beacon-strategy/research/) document
+the alternatives considered.
 
-- `.scratch/accurate-camera-beacon-strategy/map.md`
-
-Decision tickets:
-
-- `.scratch/accurate-camera-beacon-strategy/issues/01-audit-the-planning-record.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/02-research-the-reference-interaction.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/05-define-the-proof-gates.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/06-choose-the-platform-and-spatial-route.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/07-prototype-the-defining-camera-journey.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/08-decide-the-minimum-anchor-lifecycle.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/09-reconcile-the-planning-canon.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/10-choose-the-staged-roadmap.md`
-- `.scratch/accurate-camera-beacon-strategy/issues/11-choose-the-android-proof-field-matrix.md`
-
-Research inputs:
-
-- `.scratch/accurate-camera-beacon-strategy/research/02-reference-interaction.md`
-- `.scratch/accurate-camera-beacon-strategy/research/03-platform-ceiling.md`
-- `.scratch/accurate-camera-beacon-strategy/research/04-spatial-techniques-and-accuracy.md`
+[Android implementation requirements](specs/SPEC-003-stage-1-instrumented-proof-spine.md)
+translate those decisions into measurable outcomes. [GitHub Issues](https://github.com/CatTypedThis/Skymark/issues)
+tracks delivery.
